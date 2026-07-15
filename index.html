@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamFinder - Discover Movies & Where to Watch</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-play"></i> Stream<span>Finder</span>
+      </a>
+      <div class="nav-links">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="btn-watchlist" class="nav-btn">
+          <i class="fa-solid fa-bookmark"></i>
+          <span class="badge" id="watchlist-count">0</span>
+        </button>
+        <button id="btn-favorites" class="nav-btn">
+          <i class="fa-solid fa-heart"></i>
+          <span class="badge" id="favorites-count">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Find Your Next Favorite Movie</h1>
+      <p>Search movies and find out where they are streaming instantly.</p>
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="Search by title, actor, or director...">
+        <button id="search-btn"><i class="fa-solid fa-search"></i> Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <aside class="sidebar">
+      <div class="filter-group">
+        <h3>Sort By</h3>
+        <select id="sort-select">
+          <option value="popularity">Popularity</option>
+          <option value="rating-desc">IMDb Rating (High to Low)</option>
+          <option value="date-desc">Release Date (Newest)</option>
+          <option value="title-asc">Alphabetical (A-Z)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <h3>Genres</h3>
+        <div id="genre-filters" class="checkbox-group">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Streaming On</h3>
+        <div id="platform-filters" class="checkbox-group">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <section class="content-area">
+      <div class="results-header">
+        <h2 id="results-title">Trending Movies</h2>
+        <span id="results-count"></span>
+      </div>
+      
+      <div id="movie-grid" class="movie-grid">
+        <!-- Movie cards populated by JS -->
+      </div>
+      
+      <div id="empty-state" class="empty-state hidden">
+        <i class="fa-solid fa-film empty-icon"></i>
+        <h3>No movies found</h3>
+        <p>Try adjusting your search or filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Movie Details Modal -->
+  <div id="movie-modal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" id="close-modal">&times;</button>
+      <div class="modal-body" id="modal-body">
+        <!-- Modal content populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
